@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo usuario</title>
+
+    <!-- Bootstrap css-->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <h1>Nueva encuesta</h1>
+    <div th:if="${errorMensaje != null}" class="alert alert-danger">
+        <p th:text="${errorMensaje}"></p>
+    </div>
+
+    <form method="post" th:action="@{/question/new/submit}" th:object="${questionForm}" class="needs-validation">
+
+        <div class="mb-3">
+            <label class="form-label" for="categoria">Categoría:</label>
+            <select class="form-select" id="categoria" name="categoria" th:field="*{categoriaId}">
+                <option value="" disabled selected>Selecciona una categoria</option>
+                <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}">
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título:
+                <input type="text" id="titulo" class="form-control" th:field="*{titulo}"></label>
+        </div>
+
+        <div class="mb-3">
+            <label for="pregunta" class="form-label">Pregunta:
+                <input type="text" id="pregunta" class="form-control" th:field="*{pregunta}"></label>
+        </div>
+
+        <!-- Opciones dinámicas -->
+        <div class="mb-3">
+            <label class="form-label">Opciones de respuesta:</label>
+            <div id="opciones-container">
+                <div class="input-group mb-2 opcion-item">
+                    <input type="text" name="opciones" class="form-control" placeholder="Introduce una opción" required>
+                    <button type="button" class="btn btn-danger btn-remove-opcion">X</button>
+                </div>
+            </div>
+            <button type="button" id="add-opcion" class="btn btn-secondary">Añadir opción</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+    <br />
+    <button class="btn btn-secondary" type="button"><a th:href="@{/}">Inicio</a></button><br />
+
+    <script src="/js/question.js"></script>
+    <script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

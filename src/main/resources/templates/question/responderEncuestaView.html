@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <!-- Bootstrap CSS -->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+
+    <div class="container mt-4">
+        <h1 class="mb-4" th:text="${question.titulo}">Título de la encuesta</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${question.pregunta}">Texto de la pregunta</h5>
+                <p class="card-text">
+                    <strong>Categoría:</strong>
+                    <span th:text="${question.categoria.nombre}">Categoría</span>
+                </p>
+            </div>
+        </div>
+
+        <h4>Opciones de respuesta:</h4>
+
+        <!-- Formulario para enviar el voto -->
+        <form th:action="@{/encuesta/responder/{id}/submit(id=${question.id})}" th:object="${votoDTO}" method="post">
+
+            <div th:if="${errorMensaje}" class="alert alert-danger" th:text="${errorMensaje}"></div>
+            <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                <ul>
+                    <li th:each="err : ${#fields.errors('opcionId')}" th:text="${err}"></li>
+                    <li th:each="err : ${#fields.errors('questionId')}" th:text="${err}"></li>
+                </ul>
+            </div>
+            <input type="hidden" name="questionId" th:value="${questionId}" th:field="*{questionId}" />
+            <div class="list-group">
+                <div th:each="opcion : ${question.opciones}" class="list-group-item">
+                    <input class="form-check-input me-2" type="radio" th:id="${'opcion-' + opcion.id}"
+                        th:field="*{opcionId}" th:value="${opcion.id}" required>
+                    <label class="form-check-label" th:for="${'opcion-' + opcion.id}"
+                        th:text="${opcion.respuesta}">Opción</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar voto</button>
+            <a th:href="@{/question/list}" class="btn btn-secondary ms-2">Volver al listado</a>
+        </form>
+    </div>
+
+    </tbody>
+    </table>
+    <a th:href="@{/question/new}" class="btn btn-info">Nueva Encuesta</a><br />
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>

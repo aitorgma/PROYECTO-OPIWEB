@@ -1,0 +1,58 @@
+<!-- Fragmento para el head del documento -->
+
+<head>
+    <th:block th:fragment="cabecera">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Opiweb</title>
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    </th:block>
+</head>
+
+
+<!-- Fragmento para el menú navegación de la cabecera -->
+<th:block th:fragment="menuNavegacion">
+    <nav class="navbar navbar-dark bg-dark navbar-expand-sm">
+        <ul class="navbar-nav">
+            <li><a class="nav-link active" th:href="@{/public/home}">Inicio</a></li>
+            <li><a class="nav-link active" th:href="@{/question/list}">Encuestas</a></li>
+            <li><a class="nav-link active" th:href="@{/public/contacto}">Contacta</a></li>
+            <li><a class="nav-link active" th:href="@{/public/info}">Quienes somos</a></li>
+            <li class="nav-item dropdown nav-link active" sec:authorize="!isAuthenticated()">
+                <a class="nav-link dropdown-toggle" href="#" id="perfilDropdown" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <span>Mi perfil</span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="perfilDropdown">
+                    <li><a class="dropdown-item" th:href="@{/user/new}">Registrarse</a></li>
+                    <li><a class="dropdown-item" th:href="@{/signin}">Iniciar sesión</a></li>
+                </ul>
+            </li>
+
+
+            <li class="nav-item dropdown nav-link active" sec:authorize="isAuthenticated()">
+                <a class="nav-link dropdown-toggle" href="#" id="perfilDropdown" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    <span sec:authentication="name"></span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="perfilDropdown">
+                    <li><a class="dropdown-item" th:href="@{/user/detalle}">Mis datos</a></li>
+                    <li>
+                    <li><a class="dropdown-item" th:href="@{/user/editPWD}">Cambiar contraseña</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" th:href="@{/signout}">Cerrar sesión</a></li>
+                </ul>
+            </li>
+            <li class="nav-item" sec:authorize="isAuthenticated()">
+                <img th:src="@{/user/files/{filename}(filename=${#authentication.principal.imagenPerfil})}"
+                    alt="Imagen de perfil de [[${#authentication.principal.username}]]" class="rounded-circle"
+                    style="width:40px; height:40px;">
+            </li>
+
+        </ul>
+    </nav>
+
+</th:block>

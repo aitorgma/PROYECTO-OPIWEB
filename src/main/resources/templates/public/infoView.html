@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+
+<head>
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+</head>
+
+<body>
+
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+   
+   <div class="container"> <!-- Clases CSS predefinidas por Bootstrap -->
+    <h1>¿Quienes somos?</h1>
+    <ul>
+        <li th:each="dato:${datosCompania}"><span th:text="${dato}"></span></li>
+    </ul>
+    <h2>¿Qué es OPIWEB?</h2>
+    <p>PÁGINA PENDIENTE AÚN</p>
+   </div>
+  </body>
+</html>

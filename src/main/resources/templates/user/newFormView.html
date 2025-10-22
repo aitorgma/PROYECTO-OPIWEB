@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo usuario</title>
+
+    <!-- Bootstrap css-->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <h1>Nuevo usuario</h1>
+    <div th:if="${errorMensaje != null}" class="alert alert-danger">
+        <p th:text="${errorMensaje}"></p>
+    </div>
+
+    <form method="post" th:action="@{/user/new/submit}" enctype="multipart/form-data" th:object="${usuarioForm}"
+        class="needs-validation">
+
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre:
+                <input type="text" id="nombre" class="form-control" th:field="*{nombre}"></label>
+            <div th:if="${#fields.hasErrors('nombre')}" class="text-danger small" th:errors="*{nombre}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="primerApellido" class="form-label">Primer apellido:
+                <input type="text" id="primerApellido" class="form-control" th:field="*{primerApellido}"></label>
+            <div th:if="${#fields.hasErrors('primerApellido')}" class="text-danger small" th:errors="*{primerApellido}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="segundoApellido" class="form-label">Segundo apellido:
+                <input type="text" id="segundoApellido" class="form-control" th:field="*{segundoApellido}"></label>
+            <div th:if="${#fields.hasErrors('segundoApellido')}" class="text-danger small"
+                th:errors="*{segundoApellido}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="dni" class="form-label">DNI:
+                <input type="text" id="dni" class="form-control" th:field="*{dni}"></label>
+            <div th:if="${#fields.hasErrors('dni')}" class="text-danger small" th:errors="*{dni}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="provincia">Provincia:</label>
+            <select class="form-select" id="provincia" name="provincia" th:field="*{provinciaId}">
+                <option value="" disabled selected>Selecciona una provincia</option>
+                <option th:each="provincia : ${provincias}" th:value="${provincia.id}" th:text="${provincia.nombre}">
+                </option>
+            </select>
+            <div th:if="${#fields.hasErrors('provinciaId')}" class="text-danger small" th:errors="*{provinciaId}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento
+                <input type="text" id="fecha_nacimiento" class="form-control" th:field="*{fecha_nacimiento}"></label>
+            <div th:if="${#fields.hasErrors('fecha_nacimiento')}" class="text-danger small"
+                th:errors="*{fecha_nacimiento}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">e-mail
+                <input type="email" id="email" class="form-control" th:field="*{email}"></label>
+            <div th:if="${#fields.hasErrors('email')}" class="text-danger small" th:errors="*{email}"></div>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="username" class="form-label">Alias usuario:
+                <input type="text" id="username" class="form-control" th:field="*{username}"></label>
+            <div th:if="${#fields.hasErrors('username')}" class="text-danger small" th:errors="*{username}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña:
+                <input type="text" id="password" class="form-control" th:field="*{password}"></label>
+            <div th:if="${#fields.hasErrors('password')}" class="text-danger small" th:errors="*{password}"></div>
+        </div>
+        
+        <div class="mb-3">
+            <label>Adjuntar imagen perfil: <input type="file" name="file" /></label><br />
+        </div>
+
+
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+    <br />
+    <button class="btn btn-secondary" type="button"><a th:href="@{/}">Inicio</a></button><br />
+
+    <script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

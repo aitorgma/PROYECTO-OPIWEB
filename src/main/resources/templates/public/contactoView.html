@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+<head>
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <h1>Contacto</h1>
+    <form action="#" method="post" th:action="@{/public/contacto/submit}" th:object="${formContacto}"
+        enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre: <input type="text" id="nombre" name="nombre"
+                    th:field="*{nombre}" class="form-control" /></label>
+            <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="text-danger small"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email: <input type="email" id="email" name="email" th:field="*{email}"
+                    class="form-control" /></label>
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Motivo:</label>
+            <select name="tipo" id="tipo" th:field="*{tipo}" class="form-select">
+                <option value="">Selecciona un motivo </option>
+                <option value="QUEJA">QUEJA</option>
+                <option value="CONSULTA">CONSULTA</option>
+                <option value="OTROS">OTROS</option>
+            </select>
+            <div th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="text-danger small"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Comentarios: <input type="text" id="comentarios" name="comentarios"
+                    th:field="*{comentarios}" class="form-control" /></label>
+            <div th:if="${#fields.hasErrors('comentarios')}" th:errors="*{comentarios}" class="text-danger small"></div>
+        </div>
+        <div class="mb-3">
+            <label><input type="checkbox" name="condiciones" th:field="*{condiciones}" class="form-control" /> Acepta
+                condiciones</label>
+            <div th:if="${#fields.hasErrors('condiciones')}" th:errors="*{condiciones}" class="text-danger small"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+    <p th:text="${mensaje}"></p>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+<head>
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+</head>
+
+<body>
+
+    <header th:replace="~{fragments/cabecera.html::menuNavegacion}"></header> 
+   
+   <div class="container"> <!-- Clases CSS predefinidas por Bootstrap -->
+    <h1>Bienvenido/a a OPIWEB</h1>
+   
+   </div>
+
+   <footer>&copy;<span th:text="${anno}"></span></footer>
+</body>
+
+</html>

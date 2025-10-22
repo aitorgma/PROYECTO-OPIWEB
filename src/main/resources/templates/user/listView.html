@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+      <!-- Bootstrap CSS -->
+      <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <h1 class="mb-4">Listado de Usuarios</h1>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Editar</th>
+                <th>Borrar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${listaUsuarios}">
+                <td th:text="${usuario.id}">Id</td>
+                <td th:text="${usuario.username}">username</td>
+                <td><a th:href="@{/user/edit/{id}(id=${usuario.id})}"  class="btn btn-info btn-sm text-white">
+                        Editar</a></td>
+                <td><a th:href="@{/user/delete/{id}(id=${usuario.id})}" class="btn btn-danger btn-sm">
+                        Borrar</a></td>
+            </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/user/new}" class="btn btn-info">Nuevo Usuario</a><br />
+     <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>
