@@ -1,6 +1,7 @@
 package com.opiweb.app.services;
 
 import java.util.List;
+import java.util.Map;
 
 import com.opiweb.app.domain.Question;
 
@@ -18,6 +19,7 @@ public interface QuestionService {
 
     void borrar(Long id);
 
-    void registrarRespuesta(Long questionId, Long opcionId);
+    Map<String, Object> listarPreguntasConRespondidas(String titulo, Long categoriaId);
 
+    Map<String, Object> obtenerEstadisticas(Long id);
 }

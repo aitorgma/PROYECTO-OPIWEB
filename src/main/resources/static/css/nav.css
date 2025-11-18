@@ -1,0 +1,77 @@
+/* ----- Estilo para el formato común del navegador -------*/
+body {
+  background-color: #a9a86aff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Estilo general de la navbar */
+.navbar {
+    width: 100%; 
+    margin: 0;
+    background-color: #2e28d8ff !important; 
+    padding: 0.5rem 2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.navbar-nav.me-auto {
+    display: flex; 
+    gap: 1.5rem;  
+    align-items: center;
+}
+
+/* Estilo de los links */
+.navbar .nav-link {
+    color:rgb(255, 255, 255) !important; 
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s, background 0.3s;
+}
+
+/* Hover y activo */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff702 !important; /* amarillo */
+    background-color: #2e28d8ff ;
+    border-radius: 5px;
+}
+
+/* Menú Dropdown */
+.navbar .dropdown-menu {
+    background-color: rgb(65, 60, 218) ;
+    border-radius: 5px;
+    min-width: 180px;
+    padding: 0.5rem 0;
+}
+
+.navbar .dropdown-item {
+    color: #f8f9fa !important;
+    padding: 0.5rem 1rem;
+    transition: background 0.3s;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: #ffffff;
+    color: #212529 !important;
+}
+
+/* Imagen de perfil */
+.navbar img.rounded-circle {
+    border: 2px solid #4022c8;
+    margin-left: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.navbar img.rounded-circle:hover {
+    transform: scale(1.1);
+}

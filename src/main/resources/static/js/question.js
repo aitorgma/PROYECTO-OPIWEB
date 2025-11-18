@@ -1,3 +1,4 @@
+//Función para añadir nuevas opciones en la encuesta
 document.addEventListener('DOMContentLoaded', function () {
     const container = document.getElementById('opciones-container');
     const addButton = document.getElementById('add-opcion');

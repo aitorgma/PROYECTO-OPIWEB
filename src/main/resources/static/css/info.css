@@ -1,0 +1,87 @@
+/* ----Estilo para vista de información web*/
+
+.info-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 100px);
+  padding: clamp(20px, 5vw, 50px);
+}
+
+/* Cuadro central */
+.info-box {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: clamp(20px, 4vw, 50px);
+  max-width: 900px;
+  width: 100%;
+  line-height: 1.7;
+  color: #333;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Títulos */
+.info-box h2 {
+  color: #0d6efd;
+  margin-top: 25px;
+  font-size: clamp(20px, 2vw, 28px);
+  border-left: 5px solid #0d6efd;
+  padding-left: 10px;
+}
+
+/* Lista datos */
+.info-box ul {
+  list-style-type: disc;
+  margin-left: 25px;
+  margin-bottom: 20px;
+}
+
+.info-box li {
+  margin-bottom: 10px;
+}
+
+/* Parrafos */
+.info-box p {
+  margin-top: 10px;
+  text-align: justify;
+   text-indent: 2em;
+}
+/* Botón politica privacidad*/
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-secondary {
+    background-color:  #0d6efd;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #ffe100;
+    color: #26023b;
+}
+
+/* Animación al acceder */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adaptación a otros formatos de pantalla */
+@media (max-width: 768px) {
+  .info-box {
+    padding: 20px;
+  }
+
+  .info-box h2 {
+    font-size: 1.2rem;
+  }
+}

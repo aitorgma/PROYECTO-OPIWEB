@@ -11,10 +11,10 @@ import com.opiweb.app.repositories.ProvinciaRepository;
 
 @Service
 public class ProvinciaService {
-       @Autowired
+    @Autowired
     private ProvinciaRepository provinciaRepository;
-    
-     public List<Provincia> obtenerTodos() {
+
+    public List<Provincia> obtenerTodos() {
         return provinciaRepository.findAll(Sort.by(Sort.Direction.ASC, "nombre"));
     }
 

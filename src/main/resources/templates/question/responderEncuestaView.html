@@ -4,34 +4,29 @@
 
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios</title>
-    <!-- Bootstrap CSS -->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <title>Responder encuesta</title>
+    <link rel="stylesheet" href="/css/formVoto.css">
 </head>
 
 <body>
     <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
 
-    <div class="container mt-4">
-        <h1 class="mb-4" th:text="${question.titulo}">Título de la encuesta</h1>
+ <div class="form-encuesta">
+    <!-- Categoría -->
+    <div class="categoria-etiqueta" th:text="${question.categoria.nombre}">Categoría</div>
 
-        <div class="card mb-4">
-            <div class="card-body">
-                <h5 class="card-title" th:text="${question.pregunta}">Texto de la pregunta</h5>
-                <p class="card-text">
-                    <strong>Categoría:</strong>
-                    <span th:text="${question.categoria.nombre}">Categoría</span>
-                </p>
-            </div>
-        </div>
+    <!-- Título -->
+    <h1 th:text="${question.titulo}">Título de la encuesta</h1>
 
-        <h4>Opciones de respuesta:</h4>
+    <!-- Bloque Pregunta -->
+    <div class="form-block-question">
+        <h5 class="card-title" th:text="${question.pregunta}">Texto de la pregunta</h5>
+    </div>
 
-        <!-- Formulario para enviar el voto -->
-        <form th:action="@{/encuesta/responder/{id}/submit(id=${question.id})}" th:object="${votoDTO}" method="post">
-
+    <!-- Bloque Respuestas -->
+    <form th:action="@{/encuesta/responder/{id}/submit(id=${question.id})}" th:object="${votoDTO}" method="post">
+        <div class="form-block-answer">
             <div th:if="${errorMensaje}" class="alert alert-danger" th:text="${errorMensaje}"></div>
             <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
                 <ul>
@@ -48,16 +43,12 @@
                         th:text="${opcion.respuesta}">Opción</label>
                 </div>
             </div>
-
-            <button type="submit" class="btn btn-primary">Enviar voto</button>
-            <a th:href="@{/question/list}" class="btn btn-secondary ms-2">Volver al listado</a>
-        </form>
-    </div>
-
-    </tbody>
-    </table>
-    <a th:href="@{/question/new}" class="btn btn-info">Nueva Encuesta</a><br />
-    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-primary">Enviar voto</button>
+        <a th:href="@{/question/list}" class="btn btn-secondary ms-2">Volver al listado</a>
+    </form>
+</div>
 </body>
 
 </html>

@@ -4,46 +4,49 @@
 
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios</title>
-    <!-- Bootstrap CSS -->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+ <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <title>Detalle encuesta</title>
+   <link rel="stylesheet" href="/css/detalle.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
-    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+  <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
 
-    <div class="container mt-4">
-        <h1 class="mb-4" th:text="${question.titulo}">Título de la encuesta</h1>
+  <main class="detalle-container">
 
-        <div class="card mb-4">
-            <div class="card-body">
-                <h5 class="card-title" th:text="${question.pregunta}">Texto de la pregunta</h5>
-                <p class="card-text">
-                    <strong>Categoría:</strong>
-                    <span th:text="${question.categoria.nombre}">Categoría</span>
-                </p>
-            </div>
-        </div>
+  <!-- Columna izquierda -->
+  <section class="detalle-izquierda">
+    <div class="encuesta">
+      <div class="categoria-etiqueta" th:text="${question.categoria.nombre}">Categoría</div>
+      <div class="block-question">
+      <h1 th:text="${question.titulo}">Título de la encuesta</h1>
+        <h5 class="card-title" th:text="${question.pregunta}">Texto de la pregunta</h5>
+      </div>
 
-        <h4>Opciones de respuesta:</h4>
-        <ul class="list-group mb-4">
-            <li th:each="opcion : ${question.opciones}"
-                class="list-group-item d-flex justify-content-between align-items-center">
-                <span th:text="${opcion.respuesta}">Texto de la opción</span>
-                <span class="badge bg-secondary" th:text="${opcion.votos}">0</span>
-            </li>
+      <div class="block-answer">
+        <h4>Opiniones:</h4>
+        <ul class="list-group">
+          <li th:each="opcion : ${question.opciones}" class="list-group-item">
+            <span class="badge bg-secondary" th:text="${opcion.votos}">0</span>
+            <span th:text="${opcion.respuesta}">Texto de la opción</span>
+          </li>
         </ul>
-
-        <a th:href="@{/question/list}" class="btn btn-secondary">Volver al listado</a>
+      </div>
     </div>
+  </section>
 
-    </tbody>
-    </table>
-    <a th:href="@{/question/new}" class="btn btn-info">Nueva Encuesta</a><br />
+  <!-- columna derecha-->
+  <section class="detalle-derecha">
+    <div class="grafica-wrapper">
+      <canvas id="graficaVotos"></canvas>
+    </div>
+  </section>
 
+</main>
+   <div class="text-center mt-3">
+      <a th:href="@{/question/list}" class="btn btn-secondary">Volver al listado</a>
+    </div>
+  <script src="/js/detalle.js"></script>
 </body>
 
 </html>

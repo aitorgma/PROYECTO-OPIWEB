@@ -1,20 +1,66 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="https://www.thymeleaf.org"  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
 
 <head>
+    <title>Opiweb</title>
     <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <link rel="stylesheet" href="/css/home.css">
 </head>
 
 <body>
 
-    <header th:replace="~{fragments/cabecera.html::menuNavegacion}"></header> 
-   
-   <div class="container"> <!-- Clases CSS predefinidas por Bootstrap -->
-    <h1>Bienvenido/a a OPIWEB</h1>
-   
-   </div>
+    <header th:replace="~{fragments/cabecera.html::menuNavegacion}"></header>
+    <div>
+        <h1>Bienvenid@ <span sec:authorize="isAuthenticated()" sec:authentication="name"></span> a OPIWEB </h1>
+    </div>
+    <div class="main-container">
+        <div class="bienvenida">
+            <p>
+                Tu web de confianza para conocer la opinión pública.
+                Explora nuestras encuestas actuales o crea tu cuenta para proponer nuevas preguntas y formar parte de la
+                comunidad.
+            </p>
+        </div>
+        <div class="emergente">
+            <div>
+                <a th:href="@{/question/list}">
+                    <img th:src="@{/images/manoV.png}" alt="Link de mano pulsando un botón">
+                </a>
+            </div>
+            <div class="start">
+                <p>Pulsa para comenzar</p>
+            </div>
+        </div>
 
-   <footer>&copy;<span th:text="${anno}"></span></footer>
+
+    </div>
+
+
+    <div class="container">
+        <div class="box box-1">
+            <img th:src="@{/images/o.png}" alt="Letra o">
+        </div>
+        <div class="box box-2">
+            <img th:src="@{/images/p.png}" alt="Letra p">
+        </div>
+        <div class="box box-3">
+            <img th:src="@{/images/i.png}" alt="Letra i">
+        </div>
+        <div class="box box-4">
+            <img th:src="@{/images/w.png}" alt="Letra w">
+        </div>
+        <div class="box box-5">
+            <img th:src="@{/images/e.png}" alt="Letra e">
+        </div>
+        <div class="box box-6">
+            <img th:src="@{/images/b.png}" alt="Letra b">
+        </div>
+    </div>
+    <div class="footer-container">
+  <footer>Proyecto DAW &copy;<span th:text="${anno}"></span></footer>
+    </div>
+  
 </body>
 
 </html>

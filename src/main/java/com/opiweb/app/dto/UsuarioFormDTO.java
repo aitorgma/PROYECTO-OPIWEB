@@ -2,13 +2,13 @@ package com.opiweb.app.dto;
 
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
-
 
 @Getter
 @Setter
@@ -41,6 +41,8 @@ public class UsuarioFormDTO {
     private String password;
 
     @NotNull(message = "Debe seleccionar una provincia")
-    private Long provinciaId; 
+    private Long provinciaId;
 
+    @AssertTrue(message = "Debe aceptar las condiciones para continuar")
+    private boolean condiciones;
 }

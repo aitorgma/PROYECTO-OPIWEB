@@ -29,4 +29,6 @@ public interface UserService {
 
     void cambiarPassword(CambioPasswordDTO cambioPasswordDTO);
 
+    List<Usuario> buscarPorUsername(String textoAlias);
+
 }

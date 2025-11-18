@@ -3,25 +3,26 @@
     xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
 
 <head>
+    <title>Contacto</title>
     <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <link rel="stylesheet" href="/css/formContacto.css">
 </head>
 
 <body>
     <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
-    <h1>Contacto</h1>
-    <form action="#" method="post" th:action="@{/public/contacto/submit}" th:object="${formContacto}"
-        enctype="multipart/form-data">
+    <h1>Comunícate con Opiweb</h1>
+    <form action="#" method="post" th:action="@{/public/contacto/submit}" th:object="${formContacto}">
 
         <div class="mb-3">
             <label for="nombre" class="form-label">Nombre: <input type="text" id="nombre" name="nombre"
                     th:field="*{nombre}" class="form-control" /></label>
-            <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="text-danger small"></div>
+            <div id="errorNombre" class="text-danger small"></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Email: <input type="email" id="email" name="email" th:field="*{email}"
+            <label class="form-label">Correo electrónico de contacto: <input type="email" id="email" name="email" th:field="*{email}"
                     class="form-control" /></label>
-            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small"></div>
+            <div id="errorEmail" class="text-danger small"></div>
         </div>
 
         <div class="mb-3">
@@ -32,23 +33,27 @@
                 <option value="CONSULTA">CONSULTA</option>
                 <option value="OTROS">OTROS</option>
             </select>
-            <div th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="text-danger small"></div>
+            <div id="errorTipo" class="text-danger small"></div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Comentarios: <input type="text" id="comentarios" name="comentarios"
-                    th:field="*{comentarios}" class="form-control" /></label>
-            <div th:if="${#fields.hasErrors('comentarios')}" th:errors="*{comentarios}" class="text-danger small"></div>
+            <label for="comentarios" class="form-label-title">Comentarios:</label>
+            <textarea id="comentarios" name="comentarios" th:field="*{comentarios}" class="form-control"
+                rows="6"></textarea>
+            <div id="errorComentarios" class="text-danger small"></div>
         </div>
-        <div class="mb-3">
-            <label><input type="checkbox" name="condiciones" th:field="*{condiciones}" class="form-control" /> Acepta
-                condiciones</label>
-            <div th:if="${#fields.hasErrors('condiciones')}" th:errors="*{condiciones}" class="text-danger small"></div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" id="condiciones" name="condiciones" th:field="*{condiciones}"
+                class="form-check-input">
+            <label for="condiciones" class="form-check-label">Acepta condiciones</label>
+            <div id="errorCondiciones" class="text-danger small"></div>
         </div>
 
         <button type="submit" class="btn btn-primary">Enviar</button>
     </form>
     <p th:text="${mensaje}"></p>
+    <script type="module" src="/js/checkFormContacto.js"></script>
+    <script type="module" src="/js/aceptarCondiciones.js"></script>
 </body>
 
 </html>

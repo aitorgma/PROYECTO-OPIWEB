@@ -1,6 +1,6 @@
 package com.opiweb.app.controllers;
 
-import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.opiweb.app.domain.Categoria;
 import com.opiweb.app.domain.Question;
 import com.opiweb.app.dto.FindFormDTO;
 import com.opiweb.app.dto.QuestionFormDTO;
@@ -31,32 +31,31 @@ public class QuestionController {
     @Autowired
     private CategoriaService categoriaService;
 
-   
-       @GetMapping("/list")
-    public String showList(@RequestParam(required = false) Long categoriaId, Model model) {
+    // Muestra vista listado de encuestas
+    @GetMapping("/list")
+    public String showList(@RequestParam(required = false) Long categoriaId,
+            @RequestParam(required = false) String titulo,
+            Model model) {
 
-        model.addAttribute("findFormDTO", new FindFormDTO(""));
+        Map<String, Object> resultado = questionService.listarPreguntasConRespondidas(titulo, categoriaId);
 
-        List<Categoria> categorias = categoriaService.obtenerTodos();
-        model.addAttribute("listaCategoria", categorias);
-
-        if (categoriaId != null) {
-            model.addAttribute("listaQuestions", questionService.buscarPorCategoria(categoriaId));
-            model.addAttribute("categoriaSeleccionada", categoriaId);
-        } else {
-            model.addAttribute("listaQuestions", questionService.obtenerTodos());
-            model.addAttribute("categoriaSeleccionada", null);
-        }
+        model.addAttribute("findFormDTO", new FindFormDTO(titulo != null ? titulo : ""));
+        model.addAttribute("listaCategoria", categoriaService.obtenerTodos());
+        model.addAttribute("listaQuestions", resultado.get("listaQuestions"));
+        model.addAttribute("respondidasIds", resultado.get("respondidasIds"));
+        model.addAttribute("categoriaSeleccionada", categoriaId);
 
         return "question/listView";
     }
 
-     @PostMapping("/findByTitulo")
+    // Envío formulario de filtro por título de la encuesta
+    @PostMapping("/findByTitulo")
     public String showFindByTituloSubmit(@ModelAttribute("findFormDTO") FindFormDTO findFormDTO, Model model) {
 
-        model.addAttribute("listaQuestions",
-                questionService.buscarPorTitulo(findFormDTO.titulo()));
+        Map<String, Object> resultado = questionService.listarPreguntasConRespondidas(findFormDTO.titulo(), null);
 
+        model.addAttribute("listaQuestions", resultado.get("listaQuestions"));
+        model.addAttribute("respondidasIds", resultado.get("respondidasIds"));
         model.addAttribute("findFormDTO", findFormDTO);
         model.addAttribute("listaCategoria", categoriaService.obtenerTodos());
         model.addAttribute("categoriaSeleccionada", null);
@@ -64,17 +63,23 @@ public class QuestionController {
         return "question/listView";
     }
 
-   @GetMapping("/findByCategoria/{id}")
-    public String showFindByCategoria(@PathVariable Long id, Model model) {
+    // Muestra vista listado con filtrado por categoría
+    @GetMapping("/findByCategoria/{id}")
+    public String showFindByCategoria(@PathVariable Long id, @RequestParam(required = false) String titulo,
+            Model model) {
 
-        model.addAttribute("listaQuestions", questionService.buscarPorCategoria(id));
+        Map<String, Object> resultado = questionService.listarPreguntasConRespondidas(null, id);
+
+        model.addAttribute("listaQuestions", resultado.get("listaQuestions"));
+        model.addAttribute("respondidasIds", resultado.get("respondidasIds"));
+        model.addAttribute("findFormDTO", new FindFormDTO(titulo != null ? titulo : ""));
         model.addAttribute("listaCategoria", categoriaService.obtenerTodos());
         model.addAttribute("categoriaSeleccionada", id);
-        model.addAttribute("findFormDTO", new FindFormDTO(""));
 
         return "question/listView";
     }
 
+    // Muestra vista con el detalle de cada encuesta
     @GetMapping("/detalle/{id}")
     public String showElement(@PathVariable long id, Model model) {
         Question question = questionService.obtenerPorId(id);
@@ -84,6 +89,14 @@ public class QuestionController {
         return "question/questionView";
     }
 
+    // Obtiene los datos de cada encuesta para realizar los gráficos
+    @GetMapping("/estadistica/{id}")
+    @ResponseBody
+    public Map<String, Object> getEstadistica(@PathVariable Long id) {
+        return questionService.obtenerEstadisticas(id);
+    }
+
+    // Muestra vista formulario nueva encuesta
     @GetMapping("/new")
     public String showNew(Model model) {
         model.addAttribute("questionForm", new QuestionFormDTO());
@@ -91,6 +104,7 @@ public class QuestionController {
         return "question/newFormView";
     }
 
+    // Envío de formulario nueva encuesta
     @PostMapping("/new/submit")
     public String showNewSubmit(@Valid QuestionFormDTO questionForm,
             BindingResult bindingResult, Model model) {
@@ -111,6 +125,7 @@ public class QuestionController {
 
     }
 
+    // Borrado de encuesta
     @GetMapping("/delete/{id}")
     public String showDelete(@PathVariable long id) {
         questionService.borrar(id);

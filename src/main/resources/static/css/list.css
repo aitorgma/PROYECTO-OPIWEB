@@ -1,0 +1,176 @@
+/* -----Estilo para el listado de encuestas y de usuarios ------*/
+
+/* Contenedor principal */
+.encuestas-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* tres columnas proporcionales */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.usuarios-container {
+  display: grid;
+  gap: 20px;
+  max-width: 1800px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Estilo de columna */
+.encuestas-col {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.encuestas-col h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0d6efd;
+  margin-bottom: 15px;
+}
+
+h1 {
+    margin: 20px -20px 15px -20px;
+     text-align: center;
+    color: #2e28d8;
+    font-weight: 700;
+}
+
+/* Opciones en filtros */
+.encuestas-filtros label {
+  font-weight: 500;
+  color: #333;
+}
+
+.encuestas-filtros .btn-primary {
+  background-color: #0d6efd;
+  border: none;
+}
+
+.encuestas-filtros .btn-primary:hover {
+  background-color: #04751b;
+}
+
+.encuestas-filtros .btn-danger {
+  background-color: #fe0303ff;
+  border: none;
+}
+
+.encuestas-filtros .btn-danger:hover {
+  background-color: #04751b;
+  color:rgb(255, 255, 255);
+}
+
+.encuestas-filtros .btn-info {
+  background-color: #5303fdff;
+  color:rgb(255, 255, 255);
+  border: none;
+}
+
+.encuestas-filtros .btn-info:hover {
+  background-color: #04751b;
+}
+
+/* Tabla del listado encuestas/usuarios */
+.encuestas-lista table, .usuarios-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.encuestas-lista th, .usuarios-container th {
+  background-color: #0d6efd;
+  color: white;
+  text-align: left;
+  padding: 10px;
+ 
+}
+
+.encuestas-lista td, .usuarios-container  td{
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.encuestas-lista a  {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.encuestas-lista a:hover {
+  text-decoration: underline;
+  color: #fc0606;
+}
+
+.encuestas-lista .btn-success {
+  background-color: #198754;
+  color:rgb(255, 255, 255);
+  border: none;
+}
+
+.encuestas-lista .btn-success:hover {
+  background-color: #fff705ff;
+}
+
+.encuestas-lista .btn-danger, .usuarios-container .btn-danger, .usuarios-container .btn-primary {
+  background-color: #dc3545;
+  color:rgb(255, 255, 255);
+  border: none;
+}
+
+.encuestas-lista .btn-danger:hover, .usuarios-container .btn-danger:hover {
+  background-color: #f77d12;
+  color:rgb(255, 255, 255);
+}
+
+/* Botones listado*/
+.btn-primary {
+    background-color: #0d6efd; 
+   color:rgb(255, 255, 255);           
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #198754;
+  color:rgb(255, 255, 255);
+}
+
+.btn-info {
+    background-color:#5303fdff;
+    color: white;
+    border: none;
+}
+
+.btn-info:hover {
+    background-color:  #198754;
+    color: white;
+}
+
+/* Columna de graficas */
+.encuestas-graficas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-style: italic;
+  background-color: #fafafa;
+}
+#graficaVotos {
+  opacity: 0; /* se inicia oculto */
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Adaptación a otros formatos de pantalla*/
+@media (max-width: 992px) {
+  .encuestas-container {
+    grid-template-columns: 1fr; 
+  }
+}

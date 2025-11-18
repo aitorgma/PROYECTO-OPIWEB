@@ -21,6 +21,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @EqualsAndHashCode(of = "id")
 public class UserDetailsImpl implements UserDetails {
+  
   private Long id;
 
   private String nombreCompleto;

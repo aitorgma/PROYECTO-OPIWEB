@@ -3,58 +3,70 @@
     xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
     <title>Editar datos</title>
-
-    <!-- Bootstrap css-->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/formUser.css">
 </head>
 
 <body>
     <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
-    <div th:if="${errorMensaje != null}" class="alert alert-danger">
-        <p th:text="${errorMensaje}"></p>
-    </div>
 
-    <h1 class="text-danger">Modificar usuario</h1>
+    <form id= "formulario" method="post" action="#" th:action="@{/user/edit/submit}" enctype="multipart/form-data"
+        th:object="${editUsuarioForm}">
 
-    <form method="post" action="#" th:action="@{/user/edit/submit}" enctype="multipart/form-data" th:object="${editUsuarioForm}">
-
-        <div class="mb-3">
-            <label for="username" class="form-label">Alias usuario:
-                <input type="text" id="username" class="form-control" th:field="*{username}"></label>
+        <h1>Modificar usuario</h1>
+        <div th:if="${errorMensaje != null}" class="alert alert-danger">
+            <p th:text="${errorMensaje}"></p>
         </div>
+        <div class="formulario-usuario">
+            <div class="form-column">
+                <h3>Datos personales</h3>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Alias usuario:
+                        <input type="text" id="username" class="form-control" th:field="*{username}"></label>
+                               <div id="error-username" class="text-danger small"></div>
+                </div>
 
-        <div class="mb-3">
-            <label for="nombre" class="form-label">Nombre:
-                <input type="text" id="nombre" class="form-control" th:field="*{nombre}"></label>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre:
+                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}"></label>
+                          <div id="error-nombre" class="text-danger small"></div>
+                </div>
+            </div>
+            <div class="form-column">
+                <h3>Dirección</h3>
+                <div class="mb-3">
+                    <label class="form-label" for="provincia">Provincia:</label>
+                    <select class="form-select" id="provincia" th:field="*{provinciaId}">
+                        <option th:each="provincia : ${provincias}" th:value="${provincia.id}"
+                            th:text="${provincia.nombre}">
+                        </option>
+                    </select>
+                   <div id="error-provincia" class="text-danger small"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">e-mail
+                        <input type="email" id="email" class="form-control" th:field="*{email}"></label>
+                        <div id="error-email" class="text-danger small"></div>
+                </div>
+            </div>
+            <div class="form-column">
+                <h3>Imagen de perfil</h3>
+                <div class="mb-3">
+                    <label>Adjuntar imagen:<br />
+                        <input type="file" name="file" /></label>
+
+                </div>
+
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar</button>
         </div>
-
-        <div class="mb-3">
-            <label class="form-label" for="provincia">Provincia:</label>
-            <select class="form-select" id="provincia" th:field="*{provinciaId}">
-                <option th:each="provincia : ${provincias}" th:value="${provincia.id}" th:text="${provincia.nombre}">
-                </option>
-            </select>
-            <div th:if="${#fields.hasErrors('provinciaId')}" class="text-danger small" th:errors="*{provinciaId}"></div>
-        </div>
-
-        <div class="mb-3">
-            <label for="email" class="form-label">e-mail
-                <input type="email" id="email" class="form-control" th:field="*{email}"></label>
-        </div>
-
-        <div class="mb-3">
-            <label>Adjuntar imagen perfil: <input type="file" name="file" /></label><br />
-        </div>
-
-
-        <button type="submit" class="btn btn-primary">Enviar</button>
     </form>
+    <a class="btn btn-secondary" th:href="@{/user/detalle}">Volver</a>
 
-    <button class="btn btn-secondary" type="button"><a th:href="@{/public/home}">Inicio</a></button><br />
-    <script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+     <script type="module" src="/js/checkFormEdit.js"></script>
+
 </body>
 
 </html>

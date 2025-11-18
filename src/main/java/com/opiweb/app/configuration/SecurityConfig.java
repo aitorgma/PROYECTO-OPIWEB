@@ -13,11 +13,13 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-public class SecurityConfig {
+public class SecurityConfig implements WebMvcConfigurer{
 
         @Bean
         public AuthenticationManager authenticationManager(
@@ -37,26 +39,35 @@ public class SecurityConfig {
                                 .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin));
                 http.authorizeHttpRequests(
                                 auth -> auth
-
-                                                .requestMatchers("/public/**", "/signin", "/signout", "/user/new/**", "/question/**", "/error/**").permitAll()
+                                                // Para todos los usuarios, autenticados o no
+                                                .requestMatchers("/public/**", "/signin", "/signout", "/user/new/**",
+                                                                "/question/**")
+                                                .permitAll()
+                                                // Solo para usuarios registrados y administrador
                                                 .requestMatchers("/question/new/**").hasAnyRole("USER", "ADMIN")
-
-                                                .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")
-
-                                                .requestMatchers("/user/delete").hasRole("ADMIN")
+                                                .requestMatchers("/user/edit/**", "/user/editPWD/**", "/user/detalle")
+                                                .hasAnyRole("USER", "ADMIN")
+                                                // Solo administrador
+                                                .requestMatchers("/user/list", "/user/delete/**").hasRole("ADMIN")
                                                 .requestMatchers(PathRequest.toStaticResources().atCommonLocations())
                                                 .permitAll()
                                                 .anyRequest().authenticated())
                                 .formLogin(httpSecurityFormLoginConfigurer -> httpSecurityFormLoginConfigurer
-                                                .loginPage("/signin") // mapping par mostrar formulario de login
+                                                .loginPage("/signin") // mostrar formulario de login
                                                 .loginProcessingUrl("/login") // ruta post de /signin
                                                 .failureUrl("/signin?error") // vuelve a signin con mensaje de error
                                                 .defaultSuccessUrl("/public/home", true).permitAll())
                                 .logout((logout) -> logout
-                                                .logoutSuccessUrl("/signin?logout").permitAll()) 
-                                .httpBasic(Customizer.withDefaults()); // import org.springframework.security.config
-                http.exceptionHandling(exceptions -> exceptions.accessDeniedPage("/error/accessError"));
+                                                .logoutSuccessUrl("/signin?logout").permitAll())
+                                .rememberMe(Customizer.withDefaults());
+                http.exceptionHandling(exceptions -> exceptions.accessDeniedPage("/error/403"));
                 return http.build();
         }
+
+          @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        // Mapea la URL /error/403 a la plantilla templates/error/403.html
+        registry.addViewController("/error/403").setViewName("error/403");
+    }
 
 }

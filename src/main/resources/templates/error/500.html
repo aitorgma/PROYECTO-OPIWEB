@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 500</title>
+    <!-- Bootstrap css-->
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <h1>Error</h1>
+    <div class="alert alert-danger">
+        <p th:text="${mensajeError}">Error genérico</p>
+    </div>
+</body>
+
+</html>

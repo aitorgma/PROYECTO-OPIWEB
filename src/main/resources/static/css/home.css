@@ -1,0 +1,222 @@
+/*------Estilo página principal------*/
+body {
+    overflow-x: hidden; 
+}
+
+h1 {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: rgb(0, 0, 201);
+    font-size: clamp(20px, 1.5vw, 30px);
+    padding: clamp(10px, 3vw, 30px);
+    max-width: clamp(300px, 80vw, 900px);
+    text-wrap: wrap;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(20px, 5vw, 50px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(10px, 3vw, 30px);
+}
+
+.bienvenida {
+    flex: 1 1 50%;
+    /* ocupa la mitad izquierda */
+    background-color: #ffffffcc;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: clamp(10px, 3vw, 30px);
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.emergente {
+    flex: 1 1 50%;
+    /* ocupa la mitad derecha */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 3vw, 40px);
+    opacity: 0;
+    animation: aparecerEmergente 5s forwards;
+    animation-delay: 8s;
+}
+
+.emergente img {
+    width: clamp(80px, 20vw, 300px);
+    height: auto;
+    object-fit: contain;
+}
+/* Animación para imagen con enlace movimiento horizontal*/
+@keyframes aparecerEmergente {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    50% {
+        transform: translateX(-100px);
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.start {
+    opacity: 0;
+    animation: aparecerTexto 5s forwards;
+    animation-delay: 12s;
+    width: clamp(20px, 15vw, 80px);
+    height: 25px;
+    font-size: clamp(15px, 1.5vw, 25px);
+    color: #ea0909;
+    font-weight: bold;
+}
+/* Animación para el texto que superpone la imagen*/
+@keyframes aparecerTexto {
+    0% {
+        opacity: 0;
+        transform: translateX(50px)translateY(150px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(-170px);
+    }
+}
+
+.container {
+    display: flex;
+    flex-wrap: nowrap;
+    margin-top: auto;
+    justify-content: center;
+    align-items: center;
+    background: #fbfbfb;
+    border: solid white;
+    border-radius: 15px;
+    border-width: 5px 5px 10px 10px;
+    overflow: hidden;
+    min-height: 100px;
+    padding: clamp(10px, 2vw, 30px);
+    gap: clamp(10px, 3vw, 30px);
+}
+
+
+.box {
+    flex: 1 1 clamp(80px, 20vw, 150px);
+    max-width: clamp(100px, 25vw, 180px);
+    height: clamp(80px, 15vw, 140px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+}
+
+.box img {
+    width: clamp(60px, 10vw, 120px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Animación para letras O-I-E: desde arriba hacia el centro */
+@keyframes fromTop {
+    0% {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Animación para letras P-W-B: desde abajo hacia el centro */
+@keyframes fromBottom {
+    0% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Aplicamos según posición */
+.box-1,
+.box-3,
+.box-5 {
+    animation-name: fromTop;
+}
+
+.box-2,
+.box-4,
+.box-6 {
+    animation-name: fromBottom;
+}
+
+
+/* Se retrasa de forma escalonada para que entren una tras otra*/
+.box-1 {
+    animation-delay: 0s;
+}
+
+.box-2 {
+    animation-delay: 0.2s;
+}
+
+.box-3 {
+    animation-delay: 0.4s;
+}
+
+.box-4 {
+    animation-delay: 0.6s;
+}
+
+.box-5 {
+    animation-delay: 0.8s;
+}
+
+.box-6 {
+    animation-delay: 1s;
+}
+
+.footer-container {
+  width: 100%;
+    text-align: right;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/*Adaptación a otros formatos de pantalla*/
+@media (max-width: 600px) {
+    .box {
+        flex: 1 1 45%;
+    }
+
+    .container {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        flex-direction: column;
+        gap: clamp(20px, 5vw, 30px);
+    }
+
+    .bienvenida,
+    .emergente {
+        flex: 1 1 100%;
+    }
+}

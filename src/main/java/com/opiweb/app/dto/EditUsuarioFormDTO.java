@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class EditUsuarioFormDTO {
+    
     @NotBlank(message = "El username no puede estar vacío")
     private String username;
 
@@ -22,10 +23,8 @@ public class EditUsuarioFormDTO {
     private String email;
 
     @NotNull(message = "Debe seleccionar una provincia")
-    private Long provinciaId; 
+    private Long provinciaId;
 
-  
     private String imagenPerfil;
-
 
 }

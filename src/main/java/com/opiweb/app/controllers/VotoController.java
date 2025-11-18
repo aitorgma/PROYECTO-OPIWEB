@@ -26,10 +26,11 @@ public class VotoController {
 
     @Autowired
     private VotoService votoService;
-    
 
+    // Vista formulario responder encuesta
     @GetMapping("/responder/{id}")
     public String showFormEncuesta(@PathVariable long id, Model model) {
+
         Question question = questionService.obtenerPorId(id);
         if (question == null)
             return "redirect:/question/list";
@@ -39,25 +40,22 @@ public class VotoController {
         return "question/responderEncuestaView";
     }
 
+    // Envío de respuesta encuesta
     @PostMapping("/responder/{id}/submit")
-    public String formEncuestaSubmit(@PathVariable long id,
+    public String formEncuestaSubmit(
+            @PathVariable long id,
             @Valid @ModelAttribute("votoDTO") VotoDTO votoDTO,
-            BindingResult bindingResult, Model model) {
+            BindingResult bindingResult,
+            Model model) {
+
         if (bindingResult.hasErrors()) {
             Question question = questionService.obtenerPorId(id);
             model.addAttribute("question", question);
             return "question/responderEncuestaView";
         }
+        votoService.votar(votoDTO);
+        System.out.println("Voto registrado correctamente");
 
-        try {
-            votoService.votar(votoDTO);
-            System.out.println("Voto registrado correctamente");
-        } catch (RuntimeException e) {
-            System.out.println("Error al registrar voto: {}");
-            Question question = questionService.obtenerPorId(id);
-            model.addAttribute("question", question);
-            return "question/responderEncuestaView";
-        }
-        return "redirect:/question/detalle/" + id;
+        return "redirect:/question/detalle/" + id; // Finaliza con éxito se redirige a detalle de la encuesta
     }
 }

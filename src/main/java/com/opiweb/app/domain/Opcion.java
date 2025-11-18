@@ -26,6 +26,7 @@ public class Opcion {
 
     private int votos = 0;
 
+    //Varias opciones pueden tener una misma question
     @ManyToOne
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;

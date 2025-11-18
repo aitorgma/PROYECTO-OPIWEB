@@ -4,60 +4,77 @@
 
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuevo usuario</title>
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <title>Nueva encuesta</title>
+    <link rel="stylesheet" href="/css/formQuestion.css">
 
-    <!-- Bootstrap css-->
-    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
     <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
-    <h1>Nueva encuesta</h1>
-    <div th:if="${errorMensaje != null}" class="alert alert-danger">
-        <p th:text="${errorMensaje}"></p>
-    </div>
+    <div class="container mt-5 cuestionario-container">
+        <h1 class="text-center mb-4">Nueva encuesta</h1>
 
-    <form method="post" th:action="@{/question/new/submit}" th:object="${questionForm}" class="needs-validation">
-
-        <div class="mb-3">
-            <label class="form-label" for="categoria">Categoría:</label>
-            <select class="form-select" id="categoria" name="categoria" th:field="*{categoriaId}">
-                <option value="" disabled selected>Selecciona una categoria</option>
-                <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}">
-                </option>
-            </select>
+        <div th:if="${errorMensaje != null}" class="alert alert-danger">
+            <p th:text="${errorMensaje}"></p>
         </div>
 
-        <div class="mb-3">
-            <label for="titulo" class="form-label">Título:
-                <input type="text" id="titulo" class="form-control" th:field="*{titulo}"></label>
-        </div>
+        <form method="post" th:action="@{/question/new/submit}" th:object="${questionForm}" class="needs-validation">
 
-        <div class="mb-3">
-            <label for="pregunta" class="form-label">Pregunta:
-                <input type="text" id="pregunta" class="form-control" th:field="*{pregunta}"></label>
-        </div>
+            <div class="row g-0 formulario-box">
+                <!-- Columna izquierda: datos de la encuesta -->
+                <div class="col-md-6 pregunta-form">
+                    <div class="p-4">
+                        <div class="mb-3">
+                            <label class="form-label" for="categoria">Categoría:</label>
+                            <select class="form-select" id="categoria" name="categoria" th:field="*{categoriaId}">
+                                <option value="">Selecciona una categoria</option>
+                                <option th:each="categoria : ${categorias}" th:value="${categoria.id}"
+                                    th:text="${categoria.nombre}">
+                                </option>
+                            </select>
+                            <div id="error-passwordActual" class="text-danger small"></div>
+                        </div>
 
-        <!-- Opciones dinámicas -->
-        <div class="mb-3">
-            <label class="form-label">Opciones de respuesta:</label>
-            <div id="opciones-container">
-                <div class="input-group mb-2 opcion-item">
-                    <input type="text" name="opciones" class="form-control" placeholder="Introduce una opción" required>
-                    <button type="button" class="btn btn-danger btn-remove-opcion">X</button>
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label">Título:</label>
+                            <input type="text" id="titulo" class="form-control" th:field="*{titulo}">
+                            <div id="errorTitulo" class="text-danger small"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pregunta" class="form-label">Pregunta:</label>
+                            <input type="text" id="pregunta" class="form-control" th:field="*{pregunta}">
+                            <div id="errorPregunta" class="text-danger small"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: opciones de respuesta -->
+                <div class="col-md-6 respuestas-form">
+                    <div class="p-4">
+                        <label class="form-label">Opciones de respuesta:</label>
+                        <div id="opciones-container">
+                            <div class="input-group mb-2 opcion-item">
+                                <input type="text" name="opciones" class="form-control"
+                                    placeholder="Introduce una opción" required>
+                                <button type="button" class="btn btn-danger btn-remove-opcion">X</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-opcion" class="btn btn-secondary">Añadir opción</button>
+                    </div>
+                    <div id="errorOpciones" class="text-danger small"></div>
                 </div>
             </div>
-            <button type="button" id="add-opcion" class="btn btn-secondary">Añadir opción</button>
-        </div>
 
-        <button type="submit" class="btn btn-primary">Enviar</button>
-    </form>
-    <br />
-    <button class="btn btn-secondary" type="button"><a th:href="@{/}">Inicio</a></button><br />
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary me-3">Enviar</button>
+            </div>
+        </form>
+    </div>
 
     <script src="/js/question.js"></script>
+    <script type="module" src="/js/checkFormQuestion.js"></script>
     <script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 

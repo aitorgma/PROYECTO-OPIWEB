@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+}
+
+/* Formulario questions*/
+.formulario-box {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Columna izquierda: datos de la encuesta */
+.pregunta-form {
+    background-color: #ffdddd;
+    color: #5a0000;
+}
+
+/* Columna derecha: opciones de respuesta */
+.respuestas-form {
+    background-color: #ddffdd;
+    color: #004d00;
+}
+
+/* Padding y títulos */
+.pregunta-form .form-label,
+.respuestas-form .form-label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+/* Título principal */
+h1 {
+    color: #2e28d8;
+    font-weight: 700;
+}
+
+/* Input y select */
+.pregunta-form input,
+.pregunta-form select,
+.respuestas-form input {
+    border-radius: 6px;
+}
+
+/* Botones */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background-color: #113001;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #ffe100;
+    color: #26023b;
+}
+
+.btn-primary:hover {
+    background-color: #750404;
+    color: #f6f3f7;
+}
+
+.respuestas-form .btn-remove-opcion {
+    margin-left: 0.5rem;
+}
+
+#add-opcion {
+    margin-top: 1rem;
+}
+
+/* Adaptación a otros formatos de pantalla */
+@media (max-width: 768px) {
+
+    .pregunta-form,
+    .respuestas-form {
+        width: 100%;
+    }
+}

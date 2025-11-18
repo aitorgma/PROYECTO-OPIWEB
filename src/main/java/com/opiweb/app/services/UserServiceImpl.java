@@ -18,6 +18,7 @@ import com.opiweb.app.domain.Usuario;
 import com.opiweb.app.dto.CambioPasswordDTO;
 import com.opiweb.app.dto.EditUsuarioFormDTO;
 import com.opiweb.app.dto.UsuarioFormDTO;
+import com.opiweb.app.exceptions.UsuarioNotFoundException;
 import com.opiweb.app.repositories.UserRepository;
 
 @Service
@@ -39,14 +40,20 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Usuario obtenerPorId(long id) {
-        return usuarioRepository.findById(id).orElse(null);
+        return usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNotFoundException(id));
     }
 
     @Override
     public Usuario obtenerPorAlias(String username) {
-        return usuarioRepository.findByUsername(username);
+        return usuarioRepository.findByUsername(username).orElseThrow(() -> new UsuarioNotFoundException(username));
     }
 
+     @Override
+    public List<Usuario> buscarPorUsername(String textoAlias) {
+        return usuarioRepository.findByUsernameContainingIgnoreCase(textoAlias);
+    }
+
+    //Método para obtener el usuario que está logueado
     @Override
     public Usuario obtenerUsuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -55,23 +62,20 @@ public class UserServiceImpl implements UserService {
                 !(authentication instanceof AnonymousAuthenticationToken)) {
 
             String username = authentication.getName();
-            Usuario usuario = usuarioRepository.findByUsername(username);
-
-            if (usuario == null) {
-                throw new RuntimeException("Usuario no encontrado");
-            }
-            return usuario;
+            return obtenerPorAlias(username);
         } else {
             throw new RuntimeException("Debe estar autenticado para realizar esta acción");
         }
     }
 
+    //Metodo para añadir usuario solo utilizado para crear el administrador en el CommandLineRunner
     @Override
     public Usuario añadir(Usuario usuario) {
         try {
             if (usuarioRepository.existsByUsername(usuario.getUsername())) {
                 throw new RuntimeException("El nombre de usuario ya está en uso.");
             }
+            //Se encripta la contraseña
             String passCrypted = passwordEncoder.encode(usuario.getPassword());
             usuario.setPassword(passCrypted);
             return usuarioRepository.save(usuario);
@@ -80,6 +84,7 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    //Método para añadir un nuevo usuario
     @Override
     public Usuario añadirDTO(UsuarioFormDTO dto, MultipartFile file) {
         try {
@@ -111,6 +116,7 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    //Método para editar el usuario
     @Override
     public Usuario editar(EditUsuarioFormDTO editUsuarioFormDTO, MultipartFile file) {
         Usuario usuarioAutenticado = obtenerUsuarioAutenticado();
@@ -126,7 +132,7 @@ public class UserServiceImpl implements UserService {
         usuarioAutenticado.setEmail(editUsuarioFormDTO.getEmail());
         Provincia provincia = provinciaService.obtenerPorId(editUsuarioFormDTO.getProvinciaId());
         usuarioAutenticado.setProvincia(provincia);
-
+        
         if (!file.isEmpty()) {
             try {
                 String nombreImagen = fileStorageService.store(file);
@@ -138,11 +144,13 @@ public class UserServiceImpl implements UserService {
         return usuarioRepository.save(usuarioAutenticado);
     }
 
+    //Método para eliminar un usuario
     @Override
     public void borrar(Long id) {
         usuarioRepository.deleteById(id);
     }
 
+    //Método para editar la contraseña
     @Override
     public void cambiarPassword(CambioPasswordDTO cambioPasswordDTO) {
         Usuario usuarioAutenticado = obtenerUsuarioAutenticado();

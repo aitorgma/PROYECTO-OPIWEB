@@ -1,0 +1,124 @@
+/* -----Estilo para el formulario de responder encuesta-----*/
+body {
+    margin: 0;
+}
+
+.form-encuesta {
+    margin: auto;
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 30px 40px 40px 40px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Badge de categoría */
+.form-encuesta .categoria-etiqueta {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background-color: #350dfd;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Título de la encuesta */
+.form-encuesta h1 {
+    text-align: center;
+    color: #0d6efd;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+/* Bloques */
+.form-block-question {
+    background-color: #d99b9b;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.form-block-answer {
+    background-color: #a7d99b;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Pregunta */
+.form-block-question .card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* Lista de respuestas */
+.list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    cursor: pointer;
+}
+
+.list-group-item:hover {
+    background-color: #e7f3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    accent-color: #0d6efd; 
+}
+
+/* Botones */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background-color: #113001;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #ffe100;
+    color: #26023b;
+}
+
+.btn-primary:hover {
+    background-color: #750404;
+    color: #f6f3f7;
+}
+/* Alertas de error */
+.form-encuesta .alert {
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+/* Adaptación a otros formatos de pantalla */
+@media (max-width: 576px) {
+    .form-encuesta {
+        padding: 20px;
+    }
+
+    .form-encuesta .list-group-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

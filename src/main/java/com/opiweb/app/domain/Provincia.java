@@ -25,6 +25,7 @@ public class Provincia {
     @Column(nullable = false, unique = true, length = 100)
     private String nombre;
 
+    //Varias provincias pueden pertenecer a una misma CCAA
     @ManyToOne
     @JoinColumn(name = "comunidad_id", nullable = false)
     private ComunidadAutonoma comunidad;

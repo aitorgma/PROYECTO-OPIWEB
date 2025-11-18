@@ -1,0 +1,134 @@
+body {
+  background: linear-gradient(135deg, #a9a86a, #d6d692);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 100px;
+  /* espacio para navbar */
+}
+
+/* Quitar márgenes generales */
+body,
+header {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Título */
+h1 {
+  color:  #2e28d8;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Contenedor principal del formulario */
+form {
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  padding: 30px 40px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Campos y etiquetas */
+.form-label-title {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-column input,
+.form-column select,
+.form-column textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  margin-bottom: 10px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-column input:focus,
+.form-column select:focus,
+.form-column textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.form-check-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: background-color 0.5s, border-color 0.5s;
+}
+
+.form-check-input:checked {
+  background-color: #28a745 !important;
+  border-color: #28a745 !important;
+}
+
+.form-check-label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+/* Botones */
+form button[type="submit"] {
+  align-self: center;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #750404;
+  color: #f6f3f7;
+}
+
+/* Mensajes de error */
+.text-danger.small {
+  font-size: 0.9rem;
+  color: #dc3545;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Adaptación a otros formatos de pantalla  */
+@media (max-width: 576px) {
+  form {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

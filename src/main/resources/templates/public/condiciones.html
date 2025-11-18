@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
+<head>
+    <title>Contacto</title>
+    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <link rel="stylesheet" href="/css/info.css">
+</head>
+
+<body>
+    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+    <div class="info-container">
+        <div class="info-box">
+            <h1>Política de Privacidad</h1>
+
+            <h2>Información sobre la empresa y datos de contacto</h2>
+            <p>
+                Esta política de privacidad se aplica al sitio web de OPIWEB, en adelante
+                Opi Consulting S.A. Nos comprometemos a proteger su privacidad y los datos
+                personales que nos proporcione. Para cualquier pregunta o solicitud relacionada con
+                sus datos, puede contactarnos a través de:
+
+            </p>
+            <ul>
+                <li>Dirección postal: Calle Falsa 123</li>
+                <li>Correo electrónico: aitorgm@gmail.com </li>
+                <li>Teléfono: 6**-112-112</li>
+            </ul>
+
+            <h2>Delegado de Protección de Datos (DPO)</h2>
+            <p> No hemos designado un Delegado de Protección de Datos
+                (DPO), ya que no cumplimos con los criterios establecidos por el Reglamento General
+                de Protección de Datos (RGPD) que hacen obligatoria esta figura.</p>
+
+            <h2>Política de Privacidad</h2>
+            <p>
+                La presente Política de Privacidad establece los términos en que usa y protege la información que es
+                proporcionada por sus usuarios al momento de utilizar su sitio web. Esta compañía está comprometida
+                con la seguridad de los datos de sus usuarios. Cuando le pedimos llenar los campos de información
+                personal
+                con la cual usted pueda ser identificado, lo hacemos asegurando que sólo se empleará de acuerdo con los
+                términos
+                de este documento.
+            </p>
+
+            <p>
+                Sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le
+                recomendamos
+                y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios.
+            </p>
+
+            <h2>Información que es recogida</h2>
+            <p>Nuestro sitio web podrá recoger información personal como, por ejemplo:</p>
+
+            <ul>
+                <li>Nombre</li>
+                <li>Número del documento nacional de identidad</li>
+                <li>Información de contacto como dirección de correo electrónico</li>
+                <li>Información demográfica</li>
+                <li>Información relevante para encuestas y/o ofertas</li>
+            </ul>
+
+            <h2>Uso de la información recogida</h2>
+            <p>
+                Nuestro sitio web emplea la información con el fin de proporcionar el mejor servicio posible,
+                particularmente
+                para mantener un registro de usuarios, pedidos (si aplica) y mejorar nuestros productos y servicios.
+            </p>
+
+            <p>
+                Es posible que sean enviados correos electrónicos periódicamente a través de nuestro sitio con ofertas
+                especiales,
+                nuevos productos y otra información publicitaria que consideremos relevante para usted. Estos correos
+                electrónicos
+                serán enviados únicamente a la dirección que usted proporcione y podrán ser cancelados en cualquier
+                momento.
+            </p>
+
+            <h2>Cookies</h2>
+            <p>
+                Una cookie se refiere a un fichero que es enviado con la finalidad de solicitar permiso para almacenarse
+                en su
+                ordenador. Al aceptar dicho fichero se crea y la cookie sirve para tener información respecto al tráfico
+                web,
+                y facilita futuras visitas a una web recurrente.
+            </p>
+
+            <h2>Control de su información personal</h2>
+            <p>
+                Usted tiene los siguientes derechos en relación con sus datos personales:
+            </p>
+            <ul>
+                <li>Derecho de acceso: Puede solicitar una copia de los datos personales que
+                    tenemos sobre usted</li>
+                <li>Derecho de rectificación: Puede solicitar que corrijamos cualquier dato
+                    personal inexacto.
+                </li>
+                <li>Derecho de supresión (derecho al olvido): Puede solicitar que eliminemos
+                    sus datos personales en determinadas circunstancias.
+                </li>
+                <li>Derecho de oposición: Puede oponerse al procesamiento de sus datos
+                    personales en determinadas circunstancias.
+                </li>
+                <li>Derecho a la portabilidad de los datos: Puede solicitar que le
+                    proporcionemos sus datos personales en un formato estructurado, de uso
+                    común y lectura mecánica.
+                </li>
+                <li>Derecho a la limitación del tratamiento: Puede solicitar que limitemos el
+                    procesamiento de sus datos personales en determinadas circunstancias.</li>
+            </ul>
+
+            <p>
+                Para ejercer sus derechos, póngase en contacto con nosotros utilizando los datos
+                de contacto proporcionados anteriormente.
+                En cualquier momento usted puede restringir la recopilación o el uso de la
+                información personal que es proporcionada a nuestro sitio web. Cada vez que se le
+                solicite rellenar un formulario, como el de alta de usuario, puede marcar o
+                desmarcar la opción de recibir información por correo electrónico. En caso de que
+                haya marcado la opción de recibir nuestro boletín o publicidad usted puede
+                cancelarla en cualquier momento, enviando un correo a aitorgm@gmail.com.
+                Esta compañía no venderá, cederá ni distribuirá la información personal que es
+                recopilada sin su consentimiento, salvo que sea requerido por un juez con una
+                orden judicial.
+
+            </p>
+
+            <p th:if="${param.popup}" style="margin-top:40px; text-align:center;">
+                <a href="#" onclick="window.close()" style="color:#0d6efd; font-weight:bold;">
+                    Cerrar ventana
+                </a>
+            </p>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

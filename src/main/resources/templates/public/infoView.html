@@ -5,19 +5,45 @@
 
 <head>
     <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+    <title>Opi-info</title>
+     <link rel="stylesheet" href="/css/info.css">
 </head>
-
 <body>
+  <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
 
-    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
-   
-   <div class="container"> <!-- Clases CSS predefinidas por Bootstrap -->
-    <h1>¿Quienes somos?</h1>
-    <ul>
-        <li th:each="dato:${datosCompania}"><span th:text="${dato}"></span></li>
-    </ul>
-    <h2>¿Qué es OPIWEB?</h2>
-    <p>PÁGINA PENDIENTE AÚN</p>
-   </div>
-  </body>
+  <main class="info-container">
+    <section class="info-box">
+      <h2>¿Quiénes somos?</h2>
+      <ul>
+        <li th:each="dato : ${datosCompania}">
+          <span th:text="${dato}"></span>
+        </li>
+      </ul>
+
+      <h2>¿Qué es OPIWEB?</h2>
+      <p>
+        Esta página web surge por las grandes dudas de la humanidad:
+        <em>¿Es mejor el verano o el invierno? ¿La tortilla con cebolla o sin cebolla?</em>
+        Son grandes cuestiones de nuestra sociedad que ahora podrán resolverse desde OPIWEB.
+      </p>
+
+      <h2>¿Cómo puedo participar?</h2>
+      <p>
+        En esta web podrás crear nuevas preguntas o responder a las encuestas de otros usuarios.
+        Solo necesitas crear tu propia cuenta de usuario, única e intransferible.
+        Si no deseas unirte, siempre podrás consultar las encuestas públicas.
+      </p>
+
+      <h2>Reglas de la comunidad</h2>
+      <p>
+        No se permiten preguntas o respuestas ofensivas ni que atenten contra ningún colectivo.
+        El moderador podrá eliminar contenido o usuarios que infrinjan estas normas para mantener un entorno respetuoso.
+      </p>
+       <h2>
+      <a th:href="@{/public/condiciones}" class="btn btn-secondary">Política de privacidad</a>
+       </h2>
+    </section>
+  </main>
+  
+</body>
 </html>

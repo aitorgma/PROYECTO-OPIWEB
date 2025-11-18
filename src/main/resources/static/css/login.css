@@ -1,0 +1,80 @@
+/*-----Estilo para el login y logout-----*/
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 80px); 
+  padding: 20px;
+}
+
+.login-box {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.login-box h2 {
+  margin-bottom: 25px;
+  color: #182848;
+  font-weight: 600;
+}
+
+.login-box .form-control {
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.login-box .form-control:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 0 6px rgba(75, 108, 183, 0.3);
+}
+
+.login-box .btn {
+  border-radius: 10px;
+  font-size: 1rem;
+  padding: 10px;
+  transition: transform 0.2s ease;
+}
+
+.login-box .btn:hover {
+  transform: scale(1.03);
+}
+
+.remember-me {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #484848;
+}
+
+.alert {
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adaptación a otros formatos de pantalla */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 30px 25px;
+  }
+}

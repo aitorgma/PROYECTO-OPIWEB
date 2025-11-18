@@ -9,13 +9,12 @@ import org.springframework.stereotype.Service;
 import com.opiweb.app.domain.Categoria;
 import com.opiweb.app.repositories.CategoriaRepository;
 
-
 @Service
 public class CategoriaService {
     @Autowired
     private CategoriaRepository categoriaRepository;
-    
-     public List<Categoria> obtenerTodos() {
+
+    public List<Categoria> obtenerTodos() {
         return categoriaRepository.findAll(Sort.by(Sort.Direction.ASC, "nombre"));
     }
 
@@ -23,5 +22,3 @@ public class CategoriaService {
         return categoriaRepository.findByNombre(nombre);
     }
 }
-
-

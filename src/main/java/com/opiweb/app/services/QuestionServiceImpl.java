@@ -1,14 +1,21 @@
 package com.opiweb.app.services;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.opiweb.app.domain.Categoria;
 import com.opiweb.app.domain.Opcion;
 import com.opiweb.app.domain.Question;
+import com.opiweb.app.domain.Usuario;
 import com.opiweb.app.repositories.CategoriaRepository;
 import com.opiweb.app.repositories.OpcionRepository;
 import com.opiweb.app.repositories.QuestionRepository;
@@ -22,6 +29,10 @@ public class QuestionServiceImpl implements QuestionService {
     private QuestionRepository questionRepository;
     @Autowired
     private OpcionRepository opcionRepository;
+    @Autowired
+    private UserService usuarioService;
+    @Autowired
+    private VotoService votoService;
 
     @Override
     public List<Question> obtenerTodos() {
@@ -38,11 +49,12 @@ public class QuestionServiceImpl implements QuestionService {
         return questionRepository.findByCategoriaIdOrderByTitulo(id);
     }
 
-     @Override
+    @Override
     public List<Question> buscarPorTitulo(String textoTitulo) {
         return questionRepository.findByTituloContainingIgnoreCase(textoTitulo);
     }
 
+    //Método añadir nueva Question
     @Override
     public Question añadir(String titulo, String pregunta, Long categoriaId, List<String> opciones) {
 
@@ -70,29 +82,75 @@ public class QuestionServiceImpl implements QuestionService {
         return preguntaGuardada;
     }
 
+    //Eliminar question
     @Override
     public void borrar(Long id) {
         questionRepository.deleteById(id);
     }
 
+    // Método para listar preguntas filtradas por título o categoría y devolver Set de respondidas
     @Override
-    public void registrarRespuesta(Long questionId, Long opcionId) {
-        // Verificar que la pregunta existe
-        Question question = questionRepository.findById(questionId).orElse(null);
+    public Map<String, Object> listarPreguntasConRespondidas(String titulo, Long categoriaId) {
+       
+        Usuario usuarioActual;
+        try {
+            usuarioActual = usuarioService.obtenerUsuarioAutenticado();
+        } catch (Exception e) {
+            // Si no hay un usuario logueado devolvemos null para que no salte exception y permita continuar
+            usuarioActual = null;
+        }
+
+        // Filtramos las preguntas por categoría o texto en título
+        List<Question> listaQuestions;
+        if (categoriaId != null) {
+            listaQuestions = questionRepository.findByCategoriaIdOrderByTitulo(categoriaId);
+        } else if (titulo != null && !titulo.isEmpty()) {
+            listaQuestions = questionRepository.findByTituloContainingIgnoreCase(titulo);
+        } else {
+            listaQuestions = questionRepository.findAll(Sort.by(Sort.Direction.ASC, "titulo"));
+        }
+
+        // Creamos un Set de ids de preguntas respondidas
+        Set<Long> idsRespondidas = new HashSet<>();
+        if (usuarioActual != null) {
+            idsRespondidas = votoService.obtenerIdRespondidas(usuarioActual.getId());
+        }
+
+        // Devolver todo en un Map
+        Map<String, Object> resultado = new HashMap<>();
+        resultado.put("listaQuestions", listaQuestions);
+        resultado.put("respondidasIds", idsRespondidas);
+
+        return resultado;
+    }
+
+    //Método para realizar las gráficas
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Object> obtenerEstadisticas(Long id) {
+        Question question = questionRepository.findById(id).orElse(null);
+
         if (question == null) {
-            throw new IllegalArgumentException("La pregunta no existe");
+            return Map.of("error", "Pregunta no encontrada");
         }
+        //Creamos una lista de maps donde cada mapa representa una opción de la encuesta con su texto y voto
+        List<Map<String, Object>> opciones = question.getOpciones().stream()
+                .map(opcion -> {
+                    Map<String, Object> m = new HashMap<>();
+                    m.put("texto", opcion.getRespuesta());
+                    m.put("votos", opcion.getVotos());
+                    return m;
+                })
+                .collect(Collectors.toList());
 
-        // Buscar la opción correspondiente
-        Opcion opcion = opcionRepository.findById(opcionId).orElse(null);
-        if (opcion == null || !opcion.getQuestion().getId().equals(questionId)) {
-            throw new IllegalArgumentException("La opción no pertenece a la pregunta");
-        }
+        //Obtenemos el total de los votos
+        int totalVotos = opciones.stream()
+                .mapToInt(opcion -> ((Number) opcion.get("votos")).intValue())
+                .sum();
 
-        // Incrementar el contador de votos
-        opcion.setVotos(opcion.getVotos() + 1);
-
-        // Guardar la opción actualizada
-        opcionRepository.save(opcion);
+        return Map.of(
+                "titulo", question.getTitulo(),
+                "totalVotos", totalVotos,
+                "opciones", opciones);
     }
 }

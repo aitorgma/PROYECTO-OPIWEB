@@ -8,19 +8,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.opiweb.app.domain.Usuario;
-import com.opiweb.app.repositories.UserRepository;
-
-
+import com.opiweb.app.services.UserService;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
   @Autowired
-  UserRepository usuarioRepository;
+  UserService usuarioService;
 
   @Override
   @Transactional
   public UserDetails loadUserByUsername(String nombre) throws UsernameNotFoundException {
-    Usuario usuario = usuarioRepository.findByUsername(nombre);
+    Usuario usuario = usuarioService.obtenerPorAlias(nombre);
     if (usuario == null) throw new UsernameNotFoundException("Usuario no encontrado: " + nombre);
     return UserDetailsImpl.build(usuario);
   }

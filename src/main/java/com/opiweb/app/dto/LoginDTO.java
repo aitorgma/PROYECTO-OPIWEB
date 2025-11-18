@@ -7,10 +7,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class LoginDTO {
-    	@NotBlank
+	@NotBlank
 	private String nombre;
 
 	@NotBlank
 	private String password;
 }
-

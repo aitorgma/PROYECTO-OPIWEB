@@ -16,8 +16,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class FileStorageService {
-    private final Path rootLocation = Paths.get("uploadDir");
+    private final Path rootLocation = Paths.get("uploadDir"); //ruta donde se ubicarán los archivos
 
+    //Subida del archivo
     public String store(MultipartFile file) throws RuntimeException {
         if (file.isEmpty())
             throw new RuntimeException("Fichero vacío");
@@ -26,7 +27,7 @@ public class FileStorageService {
             throw new RuntimeException("Fichero incorrecto");
         }
         String extension = StringUtils.getFilenameExtension(filename);
-        String storedFilename = System.currentTimeMillis() + "." + extension;
+        String storedFilename = System.currentTimeMillis() + "." + extension; //Renombramos el archivo con el tiempo en milisegundos
 
         try (InputStream inputStream = file.getInputStream()) {
             Files.copy(inputStream, this.rootLocation.resolve(storedFilename),
@@ -37,6 +38,7 @@ public class FileStorageService {
         }
     }
 
+    //Borrado de los archivos
     public void delete(String filename) throws RuntimeException {
         try {
             Path file = rootLocation.resolve(filename);
@@ -48,6 +50,7 @@ public class FileStorageService {
         }
     }
 
+    //Carga de los archivos
     public Resource loadAsResource(String filename) throws RuntimeException {
         try {
             Path file = rootLocation.resolve(filename);
