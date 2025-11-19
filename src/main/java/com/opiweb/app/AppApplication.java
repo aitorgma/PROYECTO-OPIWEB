@@ -1,17 +1,17 @@
 package com.opiweb.app;
 
-import java.time.LocalDate;
-
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+/*
 import org.springframework.context.annotation.Bean;
-
+import java.time.LocalDate;
+import org.springframework.boot.CommandLineRunner;
 import com.opiweb.app.domain.Provincia;
 import com.opiweb.app.domain.Rol;
 import com.opiweb.app.domain.Usuario;
 import com.opiweb.app.services.ProvinciaService;
 import com.opiweb.app.services.UserService;
+*/
 
 @SpringBootApplication
 public class AppApplication {

@@ -36,7 +36,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public List<Question> obtenerTodos() {
-        return questionRepository.findAll(Sort.by(Sort.Direction.ASC, "titulo"));
+        return questionRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
     }
 
     @Override
@@ -107,7 +107,7 @@ public class QuestionServiceImpl implements QuestionService {
         } else if (titulo != null && !titulo.isEmpty()) {
             listaQuestions = questionRepository.findByTituloContainingIgnoreCase(titulo);
         } else {
-            listaQuestions = questionRepository.findAll(Sort.by(Sort.Direction.ASC, "titulo"));
+            listaQuestions = questionRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
         }
 
         // Creamos un Set de ids de preguntas respondidas

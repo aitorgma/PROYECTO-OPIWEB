@@ -46,6 +46,23 @@ h1 {
     animation-delay: 8s;
 }
 
+.redes-sociales {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.redes-sociales .icono {
+    margin: 0 10px;
+    color: #494949;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.redes-sociales .icono:hover {
+    color: #0d6efd;
+    transform: scale(1.2);
+}
+
 .emergente img {
     width: clamp(80px, 20vw, 300px);
     height: auto;

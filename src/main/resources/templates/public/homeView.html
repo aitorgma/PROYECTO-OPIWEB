@@ -6,6 +6,7 @@
     <title>Opiweb</title>
     <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
     <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -21,19 +22,32 @@
                 Explora nuestras encuestas actuales o crea tu cuenta para proponer nuevas preguntas y formar parte de la
                 comunidad.
             </p>
-        </div>
-        <div class="emergente">
-            <div>
-                <a th:href="@{/question/list}">
-                    <img th:src="@{/images/manoV.png}" alt="Link de mano pulsando un botón">
-                </a>
-            </div>
-            <div class="start">
-                <p>Pulsa para comenzar</p>
-            </div>
-        </div>
+            <p>Síguenos en redes sociales e infórmate de todas las novedades: </p>
+            <div class="redes-sociales">
+            <a href="https://www.facebook.com/profile.php?id=61583947683117" target="_blank" class="icono">
+                <i class="fab fa-facebook fa-2x"></i>
+            </a>
 
+            <a href="https://bsky.app/profile/opiweb.bsky.social" target="_blank" class="icono">
+                <i class="fab fa-bluesky fa-2x"></i>
+            </a>
 
+            <a href="https://instagram.com" target="_blank" class="icono">
+                <i class="fab fa-instagram fa-2x"></i>
+            </a>
+        </div>
+    </div>
+    <div class="emergente">
+
+        <div>
+            <a th:href="@{/question/list}">
+                <img th:src="@{/images/manoV.png}" alt="Link de mano pulsando un botón">
+            </a>
+        </div>
+        <div class="start">
+            <p>Pulsa para comenzar</p>
+        </div>
+    </div>
     </div>
 
 
@@ -58,9 +72,9 @@
         </div>
     </div>
     <div class="footer-container">
-  <footer>Proyecto DAW &copy;<span th:text="${anno}"></span></footer>
+        <footer>Proyecto DAW &copy;<span th:text="${anno}"></span></footer>
     </div>
-  
+
 </body>
 
 </html>
