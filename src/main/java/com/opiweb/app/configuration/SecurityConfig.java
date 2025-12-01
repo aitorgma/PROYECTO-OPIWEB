@@ -19,7 +19,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-public class SecurityConfig implements WebMvcConfigurer{
+public class SecurityConfig implements WebMvcConfigurer {
 
         @Bean
         public AuthenticationManager authenticationManager(
@@ -39,10 +39,6 @@ public class SecurityConfig implements WebMvcConfigurer{
                                 .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin));
                 http.authorizeHttpRequests(
                                 auth -> auth
-                                                // Para todos los usuarios, autenticados o no
-                                                .requestMatchers("/public/**", "/signin", "/signout", "/user/new/**",
-                                                                "/question/**")
-                                                .permitAll()
                                                 // Solo para usuarios registrados y administrador
                                                 .requestMatchers("/question/new/**").hasAnyRole("USER", "ADMIN")
                                                 .requestMatchers("/user/edit/**", "/user/editPWD/**", "/user/detalle")
@@ -51,6 +47,11 @@ public class SecurityConfig implements WebMvcConfigurer{
                                                 .requestMatchers("/user/list", "/user/delete/**").hasRole("ADMIN")
                                                 .requestMatchers(PathRequest.toStaticResources().atCommonLocations())
                                                 .permitAll()
+                                                // Para todos los usuarios, autenticados o no
+                                                .requestMatchers("/public/**", "/signin", "/signout", "/user/new/**",
+                                                                "/question/**")
+                                                .permitAll()
+                                                // El resto de rutas requiere autenticación
                                                 .anyRequest().authenticated())
                                 .formLogin(httpSecurityFormLoginConfigurer -> httpSecurityFormLoginConfigurer
                                                 .loginPage("/signin") // mostrar formulario de login
@@ -64,10 +65,10 @@ public class SecurityConfig implements WebMvcConfigurer{
                 return http.build();
         }
 
-          @Override
-    public void addViewControllers(ViewControllerRegistry registry) {
-        // Mapea la URL /error/403 a la plantilla templates/error/403.html
-        registry.addViewController("/error/403").setViewName("error/403");
-    }
+        @Override
+        public void addViewControllers(ViewControllerRegistry registry) {
+                // Mapea la URL /error/403 a la plantilla templates/error/403.html
+                registry.addViewController("/error/403").setViewName("error/403");
+        }
 
 }

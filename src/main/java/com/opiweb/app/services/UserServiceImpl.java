@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<Usuario> obtenerTodos() {
-        return usuarioRepository.findAll(Sort.by(Sort.Direction.ASC, "username"));
+        return usuarioRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
     }
 
     @Override
@@ -48,12 +48,12 @@ public class UserServiceImpl implements UserService {
         return usuarioRepository.findByUsername(username).orElseThrow(() -> new UsuarioNotFoundException(username));
     }
 
-     @Override
+    @Override
     public List<Usuario> buscarPorUsername(String textoAlias) {
         return usuarioRepository.findByUsernameContainingIgnoreCase(textoAlias);
     }
 
-    //Método para obtener el usuario que está logueado
+    // Método para obtener el usuario que está logueado
     @Override
     public Usuario obtenerUsuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -68,14 +68,15 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    //Metodo para añadir usuario solo utilizado para crear el administrador en el CommandLineRunner
+    // Metodo para añadir usuario solo utilizado para crear el administrador en el
+    // CommandLineRunner
     @Override
     public Usuario añadir(Usuario usuario) {
         try {
             if (usuarioRepository.existsByUsername(usuario.getUsername())) {
                 throw new RuntimeException("El nombre de usuario ya está en uso.");
             }
-            //Se encripta la contraseña
+            // Se encripta la contraseña
             String passCrypted = passwordEncoder.encode(usuario.getPassword());
             usuario.setPassword(passCrypted);
             return usuarioRepository.save(usuario);
@@ -84,13 +85,13 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    //Método para añadir un nuevo usuario
+    // Método para añadir un nuevo usuario
     @Override
     public Usuario añadirDTO(UsuarioFormDTO dto, MultipartFile file) {
         try {
 
             if (usuarioRepository.existsByUsername(dto.getUsername())) {
-                throw new RuntimeException("El nombre de usuario ya está en uso.");
+                throw new RuntimeException("El alias de usuario ya está en uso.");
             }
 
             Usuario usuario = new Usuario();
@@ -105,18 +106,22 @@ public class UserServiceImpl implements UserService {
             usuario.setProvincia(provincia);
             String passCrypted = passwordEncoder.encode(dto.getPassword());
             usuario.setPassword(passCrypted);
-            String nombreImagen = fileStorageService.store(file);
-            usuario.setImagenPerfil(nombreImagen);
+            if (file != null && !file.isEmpty()) {
+                String nombreImagen = fileStorageService.store(file);
+                usuario.setImagenPerfil(nombreImagen);
+            } else {
+                usuario.setImagenPerfil("general.PNG");
+            }
             usuario.setRol(Rol.USER);
             return usuarioRepository.save(usuario);
         } catch (
 
         DataIntegrityViolationException e) {
-            throw new RuntimeException("Este usuario ya existe");
+            throw new RuntimeException("El DNI ya ha sido registrado. El usuario ya existe");
         }
     }
 
-    //Método para editar el usuario
+    // Método para editar el usuario
     @Override
     public Usuario editar(EditUsuarioFormDTO editUsuarioFormDTO, MultipartFile file) {
         Usuario usuarioAutenticado = obtenerUsuarioAutenticado();
@@ -132,7 +137,7 @@ public class UserServiceImpl implements UserService {
         usuarioAutenticado.setEmail(editUsuarioFormDTO.getEmail());
         Provincia provincia = provinciaService.obtenerPorId(editUsuarioFormDTO.getProvinciaId());
         usuarioAutenticado.setProvincia(provincia);
-        
+
         if (!file.isEmpty()) {
             try {
                 String nombreImagen = fileStorageService.store(file);
@@ -144,13 +149,13 @@ public class UserServiceImpl implements UserService {
         return usuarioRepository.save(usuarioAutenticado);
     }
 
-    //Método para eliminar un usuario
+    // Método para eliminar un usuario
     @Override
     public void borrar(Long id) {
         usuarioRepository.deleteById(id);
     }
 
-    //Método para editar la contraseña
+    // Método para editar la contraseña
     @Override
     public void cambiarPassword(CambioPasswordDTO cambioPasswordDTO) {
         Usuario usuarioAutenticado = obtenerUsuarioAutenticado();

@@ -6,7 +6,7 @@ body {
 h1 {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     color: rgb(0, 0, 201);
-    font-size: clamp(20px, 1.5vw, 30px);
+    font-size: clamp(20px, 2vw, 60px);
     padding: clamp(10px, 3vw, 30px);
     max-width: clamp(300px, 80vw, 900px);
     text-wrap: wrap;

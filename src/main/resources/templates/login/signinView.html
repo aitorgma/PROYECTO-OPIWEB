@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="https://www.thymeleaf.org"
-    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+
 <head>
-    <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
-    <title>Inicio sesión</title>
-      <link rel="stylesheet" href="/css/login.css">
+  <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+  <title>Inicio sesión</title>
+  <link rel="stylesheet" href="/css/login.css">
 </head>
+
 <body>
   <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
 
@@ -33,7 +35,12 @@
           <input type="submit" value="Iniciar sesión" class="btn btn-primary w-100" />
         </div>
       </form>
+      <div>
+        <p>¿Aún no tienes una cuenta? <a class="link-primary" th:href="@{/user/new}" title="Acceder a formulario crear nueva cuenta"><strong>Crear cuenta</strong></a>
+        </p>
+      </div>
     </section>
   </main>
 </body>
+
 </html>

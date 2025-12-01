@@ -1,78 +1,82 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="https://www.thymeleaf.org"
-    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
+  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity">
 
 
 <head>
-     <title>Detalle Usuario</title>
-   <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
-   <link rel="stylesheet" href="/css/detalle.css">
+  <title>Detalle Usuario</title>
+  <th:block th:insert="~{fragments/cabecera.html::cabecera}"></th:block>
+  <link rel="stylesheet" href="/css/detalle.css">
 
 </head>
 
 <body>
-    <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
+  <header th:replace="~{/fragments/cabecera.html::menuNavegacion}"></header>
 
-   <main class="perfil-container">
-  <section class="perfil-card">
-    <!-- Columna izquierda: datos -->
-    <div class="perfil-datos">
-      <h1>Datos de <span th:text="${usuario.username}">Usuario</span></h1>
+  <main class="perfil-container">
+    <section class="perfil-card">
+      <!-- Columna izquierda: datos -->
+      <div class="perfil-datos">
+        <h1>Datos de <span th:text="${usuario.username}">Usuario</span></h1>
 
-      <table class="perfil-tabla">
-        <tr>
-          <th>Número de registro</th>
-          <td th:text="${usuario.id}">1</td>
-        </tr>
-        <tr>
-          <th>Nombre Completo</th>
-          <td>
-            <span th:text="${usuario.nombre}">Nombre</span>
-            <span th:text="${usuario.primerApellido}">Apellido1</span>
-            <span th:text="${usuario.segundoApellido}">Apellido2</span>
-          </td>
-        </tr>
-        <tr>
-          <th>DNI</th>
-          <td th:text="${usuario.dni}">numero dni</td>
-        </tr>
-        <tr>
-          <th>Fecha de nacimiento</th>
-          <td th:text="${usuario.fecha_nacimiento}">fecha</td>
-        </tr>
-        <tr>
-          <th>Provincia</th>
-          <td th:text="${usuario.provincia.nombre}">provincia</td>
-        </tr>
-        <tr>
-          <th>Comunidad Autónoma</th>
-          <td th:text="${usuario.provincia.comunidad.nombre}">ccaa</td>
-        </tr>
-        <tr>
-          <th>Correo electrónico</th>
-          <td th:text="${usuario.email}">correo@ejemplo.com</td>
-        </tr>
-        <tr>
-          <th>Contraseña</th>
-          <td>
-            ********
-            <a class="btn btn-info btn-sm text-white" th:href="@{/user/editPWD}">Modificar</a>
-          </td>
-        </tr>
-      </table>
+        <table class="perfil-tabla">
+          <tr>
+            <th>Número de registro</th>
+            <td th:text="${usuario.id}">1</td>
+          </tr>
+          <tr>
+            <th>Nombre Completo</th>
+            <td>
+              <span th:text="${usuario.nombre}">Nombre</span>
+              <span th:text="${usuario.primerApellido}">Apellido1</span>
+              <span th:text="${usuario.segundoApellido}">Apellido2</span>
+            </td>
+          </tr>
+          <tr>
+            <th>DNI</th>
+            <td th:text="${usuario.dni}">numero dni</td>
+          </tr>
+          <tr>
+            <th>Fecha de nacimiento</th>
+            <td th:text="${usuario.fecha_nacimiento}">fecha</td>
+          </tr>
+          <tr>
+            <th>Provincia</th>
+            <td th:text="${usuario.provincia.nombre}">provincia</td>
+          </tr>
+          <tr>
+            <th>Comunidad Autónoma</th>
+            <td th:text="${usuario.provincia.comunidad.nombre}">ccaa</td>
+          </tr>
+          <tr>
+            <th>Correo electrónico</th>
+            <td th:text="${usuario.email}">correo@ejemplo.com</td>
+          </tr>
+          <tr>
+            <th>Contraseña</th>
+            <td>
+              ********
+              <a th:if="${#authorization.expression('hasRole(''ROLE_USER'')')}" class="btn btn-info btn-sm text-white"
+                th:href="@{/user/editPWD}">Modificar</a>
+            </td>
+          </tr>
+        </table>
 
-      <div class="perfil-acciones">
-        <a class="btn btn-info text-white" th:href="@{/user/edit}">Modificar datos personales</a>
+        <div class="perfil-acciones">
+          <a th:if="${#authorization.expression('hasRole(''ROLE_USER'')')}" class="btn btn-info text-white"
+            th:href="@{/user/edit}">Modificar datos personales</a>
+          <a th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}" class="btn btn-danger text-white"
+            th:href="@{/user/delete/{id}(id=${usuario.id})}">Eliminar cuenta</a>
+        </div>
       </div>
-    </div>
 
-    <!-- Columna derecha: imagen -->
-    <div class="perfil-imagen">
-      <img th:src="@{/user/files/{filename}(filename=${usuario.imagenPerfil})}" 
-           alt="Imagen de perfil de [[${usuario.username}]]">
-    </div>
-  </section>
-</main>
+      <!-- Columna derecha: imagen -->
+      <div class="perfil-imagen">
+        <img th:src="@{/user/files/{filename}(filename=${usuario.imagenPerfil})}"
+          alt="Imagen de perfil de [[${usuario.username}]]">
+      </div>
+    </section>
+  </main>
 </body>
 
 </html>

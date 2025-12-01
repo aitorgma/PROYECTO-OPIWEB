@@ -62,6 +62,14 @@ public class UserController {
         return "user/detalleView";
     }
 
+    // Muestra vista con los datos del usuario seleccionado (solo admin)
+    @GetMapping("/detalleUser/{id}")
+    public String showDetalleUser(Model model, @PathVariable long id) {
+        Usuario usuario = usuarioService.obtenerPorId(id);
+        model.addAttribute("usuario", usuario);
+        return "user/detalleView";
+    }
+
     // Muestra formulario nuevo usuario
     @GetMapping("/new")
     public String showNew(Model model) {
@@ -94,13 +102,14 @@ public class UserController {
         }
     }
 
-    // Muestra formulario edición datos usuario conectado, recuperando los existentes
+    // Muestra formulario edición datos usuario conectado, recuperando los
+    // existentes
     @GetMapping("/edit")
     public String showEditForm(Model model) {
         Usuario usuarioAutenticado = usuarioService.obtenerUsuarioAutenticado();
 
         if (usuarioAutenticado != null) {
-            //Recuperamos datos para enviar a la vista
+            // Recuperamos datos para enviar a la vista
             EditUsuarioFormDTO editUsuarioForm = new EditUsuarioFormDTO(
                     usuarioAutenticado.getUsername(),
                     usuarioAutenticado.getNombre(),
@@ -119,10 +128,10 @@ public class UserController {
     // Envío formulario edición de datos usuario
     @PostMapping("/edit/submit")
     public String showEditSubmit(
-        @Valid @ModelAttribute EditUsuarioFormDTO editUsuarioFormDTO,
-        BindingResult bindingResult,
-        @RequestParam MultipartFile file,
-        Model model) {
+            @Valid @ModelAttribute EditUsuarioFormDTO editUsuarioFormDTO,
+            BindingResult bindingResult,
+            @RequestParam MultipartFile file,
+            Model model) {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("provincias", provinciaService.obtenerTodos());
@@ -130,7 +139,7 @@ public class UserController {
         }
         try {
             usuarioService.editar(editUsuarioFormDTO, file);
-            return "redirect:/user/detalle"; //Finaliza con éxito se redirige a datos del usuario
+            return "redirect:/user/detalle"; // Finaliza con éxito se redirige a datos del usuario
         } catch (RuntimeException e) {
             model.addAttribute("provincias", provinciaService.obtenerTodos());
             model.addAttribute("errorMensaje", e.getMessage());
@@ -159,14 +168,14 @@ public class UserController {
             Model model) {
 
         if (bindingResult.hasErrors()) {
-            return "usuarios/editPasswordView";
+            return "user/editPasswordView";
         }
         try {
             usuarioService.cambiarPassword(cambioPasswordDTO);
             return "redirect:/user/detalle"; // Finaliza con exito se redirige a datos del usuario
         } catch (RuntimeException e) {
             model.addAttribute("errorMensaje", e.getMessage());
-            return "usuarios/editPasswordView";
+            return "user/editPasswordView";
         }
     }
 
